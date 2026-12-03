@@ -1,0 +1,22 @@
+# Thư viện cài bằng npm (mỗi người tự chạy npm install)
+node_modules/
+
+# Biến môi trường chứa mật khẩu, khóa bí mật -> KHÔNG BAO GIỜ commit
+.env
+.env.local
+
+# File build
+dist/
+build/
+
+# Ảnh người dùng upload lên server (chỉ giữ thư mục rỗng)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Log và file rác của hệ điều hành / IDE
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
