@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import recipeApi from '../../api/recipeApi';
 import { getErrorMessage } from '../../api/axiosClient';
 import useAuth from '../../hooks/useAuth';
+import ReviewSection from '../../components/review/ReviewSection';
 import Loading from '../../components/common/Loading';
 import getImageUrl from '../../utils/imageUrl';
 import { DIFFICULTY_LABELS, STATUS_LABELS } from '../../utils/constants';
@@ -105,9 +106,7 @@ export default function RecipeDetailPage() {
         </section>
       </div>
 
-      <section className="card placeholder-box">
-        ⭐ Khu vực đánh giá & bình luận — <strong>Người 3</strong> làm tại đây
-      </section>
+      <ReviewSection recipeId={recipe._id} />
     </div>
   );
 }
