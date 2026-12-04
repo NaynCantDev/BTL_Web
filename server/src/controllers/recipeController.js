@@ -38,7 +38,15 @@ const searchByIngredients = notImplemented('Người 2', 'Tìm theo nguyên li�
 
 // ===================== NGƯỜI 3 PHỤ TRÁCH =====================
 // GET /api/recipes/top-rated?limit=10 -> món đã duyệt, sort avgRating, ratingCount giảm dần
-const getTopRated = notImplemented('Người 3', 'Món đánh giá cao nhất');
+const getTopRated = asyncHandler(async (req, res) => {
+  const limit = Number(req.query.limit) || 10;
+  const recipes = await Recipe.find({ status: 'approved', ratingCount: { $gt: 0 } })
+    .populate('category', 'name')
+    .populate('author', 'name')
+    .sort({ avgRating: -1, ratingCount: -1 })
+    .limit(limit);
+  res.json(recipes);
+});
 
 // ===================== NGƯỜI 4 PHỤ TRÁCH =====================
 // GET    /api/recipes/mine            (Thành viên) công thức của tôi (mọi trạng thái)
