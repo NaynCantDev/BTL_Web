@@ -17,6 +17,7 @@ export default function ReviewSection({ recipeId, onChanged }) {
   const [comment, setComment] = useState('');
   const [editing, setEditing] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [hiddenByAdmin, setHiddenByAdmin] = useState(false);
 
   const loadReviews = useCallback(
     () =>
@@ -61,7 +62,12 @@ export default function ReviewSection({ recipeId, onChanged }) {
       await loadReviews();
       if (onChanged) onChanged();
     } catch (err) {
-      setError(getErrorMessage(err));
+      // 409: đã có đánh giá nhưng không hiện trong danh sách -> đã bị admin ẩn
+      if (err.response && err.response.status === 409) {
+        setHiddenByAdmin(true);
+      } else {
+        setError(getErrorMessage(err));
+      }
     } finally {
       setSubmitting(false);
     }
@@ -79,7 +85,7 @@ export default function ReviewSection({ recipeId, onChanged }) {
     }
   };
 
-  const showForm = user && (!myReview || editing);
+  const showForm = user && !hiddenByAdmin && (!myReview || editing);
 
   return (
     <section className="card">
@@ -91,6 +97,12 @@ export default function ReviewSection({ recipeId, onChanged }) {
         <p>
           <Link to="/login">Đăng nhập để đánh giá</Link>
         </p>
+      )}
+
+      {user && hiddenByAdmin && (
+        <div className="alert alert-error">
+          Bạn đã đánh giá món này, và đánh giá của bạn đã bị quản trị viên ẩn.
+        </div>
       )}
 
       {showForm && (
@@ -112,9 +124,9 @@ export default function ReviewSection({ recipeId, onChanged }) {
           </div>
           <button type="submit" className="btn btn-primary" disabled={submitting}>
             {submitting ? 'Đang gửi...' : editing ? 'Lưu thay đổi' : 'Gửi đánh giá'}
-          </button>
+          </button>{' '}
           {editing && (
-            <button type="button" className="btn" onClick={() => setEditing(false)}>
+            <button type="button" className="btn btn-outline" onClick={() => setEditing(false)}>
               Hủy
             </button>
           )}
@@ -127,8 +139,8 @@ export default function ReviewSection({ recipeId, onChanged }) {
             <strong>Đánh giá của bạn:</strong> <StarRating value={myReview.rating} readOnly />
           </p>
           {myReview.comment && <p>{myReview.comment}</p>}
-          <button className="btn" onClick={startEdit}>Sửa</button>
-          <button className="btn" onClick={handleDelete}>Xóa</button>
+          <button className="btn btn-outline btn-sm" onClick={startEdit}>Sửa</button>{' '}
+          <button className="btn btn-danger btn-sm" onClick={handleDelete}>Xóa</button>
         </div>
       )}
 
