@@ -58,7 +58,7 @@ export default function AdminReviewsPage() {
                   <td>{r.comment}</td>
                   <td>{r.isHidden ? 'Đã ẩn' : 'Hiển thị'}</td>
                   <td>
-                    <button className="btn" onClick={() => toggle(r)}>
+                    <button className="btn btn-outline btn-sm" onClick={() => toggle(r)}>
                       {r.isHidden ? 'Hiện' : 'Ẩn'}
                     </button>
                   </td>
