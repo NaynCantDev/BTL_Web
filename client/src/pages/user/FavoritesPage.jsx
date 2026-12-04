@@ -48,7 +48,7 @@ export default function FavoritesPage() {
           {recipes.map((recipe) => (
             <div key={recipe._id}>
               <RecipeCard recipe={recipe} />
-              <button className="btn btn-outline btn-sm" onClick={() => handleRemove(r._id)}>Bỏ yêu thích</button>
+              <button className="btn btn-outline btn-sm" onClick={() => handleRemove(recipe._id)}>
                 💔 Bỏ yêu thích
               </button>
             </div>
