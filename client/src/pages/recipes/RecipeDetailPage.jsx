@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import recipeApi from '../../api/recipeApi';
 import { getErrorMessage } from '../../api/axiosClient';
 import useAuth from '../../hooks/useAuth';
@@ -13,6 +13,7 @@ import { DIFFICULTY_LABELS, STATUS_LABELS } from '../../utils/constants';
 // Người 5 thêm: chỉnh khẩu phần tự tính lại nguyên liệu + chế độ nấu từng bước có hẹn giờ
 export default function RecipeDetailPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { user } = useAuth();
   const [recipe, setRecipe] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -39,6 +40,17 @@ export default function RecipeDetailPage() {
 
   const imageUrl = getImageUrl(recipe.image);
   const isOwner = user && recipe.author && user._id === recipe.author._id;
+
+  const handleDelete = async () => {
+    const confirmed = window.confirm(`Bạn chắc chắn muốn xóa món "${recipe.title}"?`);
+    if (!confirmed) return;
+    try {
+      await recipeApi.remove(recipe._id);
+      navigate('/my-recipes');
+    } catch (err) {
+      setError(getErrorMessage(err));
+    }
+  };
 
   return (
     <div className="container page">
@@ -71,7 +83,18 @@ export default function RecipeDetailPage() {
             Đăng bởi <strong>{recipe.author?.name}</strong>
             {isOwner && ' (bạn)'}
           </p>
-          {/* TODO Người 3: nút ❤️ Yêu thích | TODO Người 4: nút Sửa/Xóa nếu isOwner */}
+
+          {/* TODO Người 3: nút ❤️ Yêu thích */}
+          {isOwner && (
+            <div style={{ display: 'flex', gap: '10px', marginTop: '12px', flexWrap: 'wrap' }}>
+              <Link to={`/recipes/${recipe._id}/edit`} className="btn btn-outline btn-sm">
+                Sửa công thức
+              </Link>
+              <button type="button" className="btn btn-danger btn-sm" onClick={handleDelete}>
+                Xóa công thức
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
