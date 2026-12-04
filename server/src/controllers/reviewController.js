@@ -1,5 +1,8 @@
-// const Review = require('../models/Review');
-// const Recipe = require('../models/Recipe');
+const mongoose = require('mongoose');
+const Review = require('../models/Review');
+const Recipe = require('../models/Recipe');
+const asyncHandler = require('../utils/asyncHandler');
+const { isOwner, isOwnerOrAdmin } = require('../utils/ownership');
 const notImplemented = require('../utils/notImplemented');
 
 // ===================== NGƯỜI 3 PHỤ TRÁCH =====================
@@ -19,6 +22,17 @@ const notImplemented = require('../utils/notImplemented');
 //     { $group: { _id: '$recipe', avg: { $avg: '$rating' }, count: { $sum: 1 } } },
 //   ]);
 //   await Recipe.findByIdAndUpdate(recipeId, { avgRating, ratingCount });
+// Tính lại điểm trung bình + số lượt đánh giá của món (bỏ qua đánh giá bị ẩn)
+async function updateRecipeRating(recipeId) {
+  const [stats] = await Review.aggregate([
+    { $match: { recipe: new mongoose.Types.ObjectId(recipeId), isHidden: false } },
+    { $group: { _id: '$recipe', avg: { $avg: '$rating' }, count: { $sum: 1 } } },
+  ]);
+  await Recipe.findByIdAndUpdate(recipeId, {
+    avgRating: stats ? Math.round(stats.avg * 10) / 10 : 0,
+    ratingCount: stats ? stats.count : 0,
+  });
+}
 const getRecipeReviews = notImplemented('Người 3', 'Xem đánh giá của món');
 const createReview = notImplemented('Người 3', 'Đánh giá món');
 const updateReview = notImplemented('Người 3', 'Sửa đánh giá');
