@@ -1,19 +1,37 @@
-// ===================== NGƯỜI 4 PHỤ TRÁCH =====================
-// Cấu hình Multer để upload ảnh món ăn.
-// TODO (Người 4):
-//   1. Cấu hình multer.diskStorage: lưu vào thư mục server/uploads,
-//      đặt tên file = Date.now() + '-' + tên gốc (bỏ dấu cách).
-//   2. fileFilter: chỉ nhận image/jpeg, image/png, image/webp
-//      -> sai định dạng thì cb(new Error('Chỉ chấp nhận ảnh JPG, PNG, WEBP')).
-//   3. limits: { fileSize: 2 * 1024 * 1024 } (2MB).
-//   4. export: const upload = multer({ storage, fileFilter, limits });
-//
-// Cách dùng trong route:  router.post('/', protect, upload.single('image'), createRecipe)
-// =============================================================
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
 
-// Tạm thời: middleware rỗng để server vẫn chạy được khi chưa làm
-const upload = {
-  single: () => (req, res, next) => next(),
+const uploadDir = path.resolve(__dirname, '../../uploads');
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    const safeName = file.originalname.replace(/\s+/g, '-');
+    cb(null, `${Date.now()}-${safeName}`);
+  },
+});
+
+const fileFilter = (req, file, cb) => {
+  if (!ALLOWED_TYPES.includes(file.mimetype)) {
+    const err = new Error('Chỉ chấp nhận ảnh JPG, PNG, WEBP');
+    err.statusCode = 400;
+    return cb(err, false);
+  }
+  cb(null, true);
 };
+
+const upload = multer({
+  storage,
+  fileFilter,
+  limits: { fileSize: 2 * 1024 * 1024 },
+});
 
 module.exports = upload;
