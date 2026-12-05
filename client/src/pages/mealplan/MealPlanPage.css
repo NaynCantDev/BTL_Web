@@ -1,0 +1,618 @@
+/* =========================================================
+   CSS RIÊNG CHO NGƯỜI 5 (Thực đơn tuần + Danh sách đi chợ)
+   Dùng biến màu từ index.css để đồng bộ và tránh xung đột merge
+   ========================================================= */
+
+.mp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.mp-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.mp-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.mp-summary-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+
+.mp-summary-item span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+.mp-summary-item strong {
+  display: block;
+  font-size: 1.2rem;
+  margin-top: 2px;
+  color: var(--color-text);
+}
+
+.mp-swap-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-light);
+  border: 1px solid #ffe066;
+  font-size: 0.92rem;
+}
+
+/* Lưới thực đơn 7 ngày × 3 bữa: desktop = cột Ngày + 3 cột Bữa ăn */
+.mp-grid-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.mp-grid-head {
+  display: grid;
+  grid-template-columns: 150px repeat(3, 1fr);
+  background: #fdf8f3;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mp-grid-head > div {
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--color-muted);
+  border-right: 1px solid var(--color-border);
+}
+
+.mp-grid-head > div:last-child {
+  border-right: none;
+}
+
+.mp-day-row {
+  display: grid;
+  grid-template-columns: 150px repeat(3, 1fr);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mp-day-row:last-child {
+  border-bottom: none;
+}
+
+.mp-day-label {
+  padding: 14px;
+  background: #fffaf5;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mp-day-label strong {
+  font-size: 1rem;
+  display: block;
+}
+
+.mp-day-kcal {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.mp-day-clear {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mp-cell {
+  padding: 12px;
+  border-right: 1px solid var(--color-border);
+  min-height: 136px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.mp-cell:last-child {
+  border-right: none;
+}
+
+.mp-cell.is-swap-source {
+  background: var(--color-primary-light);
+  outline: 2px dashed var(--color-primary);
+  outline-offset: -3px;
+}
+
+.mp-cell.is-drag-over {
+  background: #ebfbee;
+}
+
+.mp-cell__mobile-meal {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+
+.mp-add-btn {
+  flex: 1;
+  width: 100%;
+  min-height: 98px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.mp-add-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.mp-add-btn.is-target {
+  border-color: var(--color-success);
+  color: var(--color-success);
+  background: var(--color-success-light);
+}
+
+.mp-slot {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: #fffaf5;
+  border: 1px solid var(--color-border);
+  cursor: grab;
+}
+
+.mp-slot__top {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.mp-slot__thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-primary-light);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.mp-slot__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mp-slot__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-slot__title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--color-text);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.mp-slot__title:hover {
+  color: var(--color-primary);
+}
+
+.mp-slot__meta {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.mp-slot__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.mp-servings-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.mp-servings-stepper button {
+  border: none;
+  background: transparent;
+  width: 26px;
+  height: 26px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.mp-servings-stepper button:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.mp-servings-stepper span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.mp-slot__btns {
+  display: flex;
+  gap: 4px;
+}
+
+.mp-mini-btn {
+  border: 1px solid var(--color-border);
+  background: #fff;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.mp-mini-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.mp-mini-btn.is-danger:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+/* Modal chọn món */
+.mp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(45, 36, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.mp-modal {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  box-shadow: var(--shadow-hover);
+  overflow-y: auto;
+}
+
+.mp-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mp-modal__close {
+  border: 1px solid var(--color-border);
+  background: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.mp-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 12px 0 16px;
+}
+
+.mp-picker-item {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-picker-item.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+.mp-picker-item__title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--color-text);
+}
+
+.mp-picker-item__meta {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+.mp-modal__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.mp-modal__servings {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-modal__servings input {
+  width: 82px;
+  text-align: center;
+}
+
+/* Trang danh sách đi chợ */
+.sl-progress-wrap {
+  margin-bottom: 16px;
+}
+
+.sl-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.sl-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.sl-progress-fill {
+  height: 100%;
+  background: var(--color-success);
+  transition: width 0.2s ease;
+}
+
+.sl-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sl-toolbar input[type='text'] {
+  flex: 1;
+  min-width: 200px;
+}
+
+.sl-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sl-item {
+  border-bottom: 1px dashed var(--color-border);
+  padding: 12px 4px;
+}
+
+.sl-item:last-child {
+  border-bottom: none;
+}
+
+.sl-item__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sl-item__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sl-item__name {
+  text-transform: capitalize;
+}
+
+.sl-item.is-checked .sl-item__name {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.sl-item__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sl-item__qty {
+  color: var(--color-primary-dark);
+  font-size: 1rem;
+}
+
+.sl-sources {
+  margin: 8px 0 0 26px;
+  padding-left: 16px;
+  font-size: 0.84rem;
+  color: var(--color-muted);
+}
+
+.mp-print-only {
+  display: none;
+}
+
+/* Mobile (<= 768px, tối ưu 375px) */
+@media (max-width: 768px) {
+  .mp-summary-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .mp-grid-head {
+    display: none;
+  }
+
+  .mp-day-row {
+    grid-template-columns: 1fr;
+    border-bottom: 2px solid var(--color-border);
+  }
+
+  .mp-day-label {
+    flex-direction: row;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mp-cell {
+    border-right: none;
+    border-bottom: 1px dashed var(--color-border);
+    min-height: auto;
+  }
+
+  .mp-cell:last-child {
+    border-bottom: none;
+  }
+
+  .mp-cell__mobile-meal {
+    display: block;
+  }
+
+  .mp-add-btn {
+    min-height: 52px;
+  }
+
+  .mp-header__actions {
+    width: 100%;
+  }
+
+  .mp-header__actions .btn {
+    flex: 1;
+    min-width: 140px;
+  }
+}
+
+/* Chế độ in thực đơn tuần & danh sách đi chợ ra PDF */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  .mp-summary-bar {
+    box-shadow: none;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .mp-grid-card {
+    box-shadow: none;
+    border: 1px solid #999;
+  }
+
+  .mp-grid-head,
+  .mp-day-row {
+    display: grid !important;
+    grid-template-columns: 120px repeat(3, 1fr) !important;
+    break-inside: avoid;
+  }
+
+  .mp-cell__mobile-meal {
+    display: none !important;
+  }
+
+  .mp-cell {
+    min-height: 60px;
+    padding: 6px;
+  }
+
+  .mp-slot {
+    padding: 6px;
+    border: 1px solid #ccc;
+    background: #fff;
+  }
+
+  .mp-slot__thumb {
+    display: none;
+  }
+
+  .mp-print-only {
+    display: block !important;
+    margin-top: 14px;
+  }
+}
