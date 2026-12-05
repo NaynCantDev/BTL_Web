@@ -8,11 +8,27 @@ export default function RecipeCard({ recipe }) {
 
   return (
     <Link to={`/recipes/${recipe._id}`} className="recipe-card">
-      <div className="recipe-card__image">
+      <div className="recipe-card__image" style={{ position: 'relative', overflow: 'hidden' }}>
         {imageUrl ? <img src={imageUrl} alt={recipe.title} loading="lazy" /> : <span>🍲</span>}
+        {recipe.category && (
+          <span
+            className="badge"
+            style={{
+              position: 'absolute',
+              top: '10px',
+              left: '10px',
+              zIndex: 2,
+              background: 'rgba(255, 255, 255, 0.95)',
+              color: 'var(--color-text)',
+              boxShadow: 'var(--shadow)',
+              marginRight: 0,
+            }}
+          >
+            {recipe.category.name}
+          </span>
+        )}
       </div>
       <div className="recipe-card__body">
-        {recipe.category && <span className="badge">{recipe.category.name}</span>}
         <h3 className="recipe-card__title">{recipe.title}</h3>
         <div className="recipe-card__meta">
           <span>⏱ {recipe.cookTime} phút</span>

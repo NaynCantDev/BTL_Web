@@ -41,6 +41,7 @@ const seed = async () => {
     {
       title: 'Trứng chiên cà chua',
       description: 'Món ăn nhanh, đơn giản cho bữa cơm gia đình.',
+      image: '/images/Trung_chien_ca_chua.jpg',
       category: cat['Món xào'],
       cookTime: 15,
       difficulty: 'easy',
@@ -88,6 +89,7 @@ const seed = async () => {
     {
       title: 'Thịt kho trứng',
       description: 'Món ăn truyền thống ngày Tết, đậm đà đưa cơm.',
+      image: '/images/Thit_kho_trung.jpg',
       category: cat['Món chính'],
       cookTime: 90,
       difficulty: 'medium',
