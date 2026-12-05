@@ -2,6 +2,8 @@ const Category = require('../models/Category');
 const Recipe = require('../models/Recipe');
 const asyncHandler = require('../utils/asyncHandler');
 
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const getCategories = asyncHandler(async (req, res) => {
   const categories = await Category.find().sort({ name: 1 });
   res.json(categories);
@@ -16,7 +18,7 @@ const createCategory = asyncHandler(async (req, res) => {
 
   const trimmedName = name.trim();
   const existed = await Category.findOne({
-    name: { $regex: `^${trimmedName}$`, $options: 'i' },
+    name: { $regex: `^${escapeRegex(trimmedName)}$`, $options: 'i' },
   });
 
   if (existed) {
@@ -46,7 +48,7 @@ const updateCategory = asyncHandler(async (req, res) => {
   const trimmedName = name.trim();
   const existed = await Category.findOne({
     _id: { $ne: req.params.id },
-    name: { $regex: `^${trimmedName}$`, $options: 'i' },
+    name: { $regex: `^${escapeRegex(trimmedName)}$`, $options: 'i' },
   });
 
   if (existed) {
