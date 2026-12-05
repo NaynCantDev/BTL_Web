@@ -4,6 +4,10 @@ Cộng đồng chia sẻ công thức nấu ăn: mỗi công thức có nguyên 
 
 **Công nghệ:** React 18 (Vite) · React Router 6 · Redux Toolkit · Context API · Axios · Node.js + Express 4 · MongoDB + Mongoose · JWT · bcrypt · Multer
 
+**Bản chạy thử (deploy):** https://btl-web-rouge.vercel.app · API: https://so-tay-cong-thuc-nau-an.onrender.com/api/health
+
+> Server dùng gói Free của Render: sau 15 phút không ai truy cập sẽ "ngủ", lần mở đầu tiên mất khoảng 50 giây để thức dậy (không cần deploy lại). Ảnh upload sẽ mất khi server khởi động lại. Mỗi lần merge vào `main`, Render và Vercel tự deploy lại.
+
 ---
 
 ## Mục lục
@@ -356,7 +360,8 @@ const { user, isAuthenticated, isAdmin } = useAuth();
 - [x] Phân quyền route Khách / Thành viên / Admin (`ProtectedRoute`, `GuestRoute`), trang 403/404
 - [x] Giao diện chung: `index.html`, `index.css`, Navbar responsive, trang chủ, hồ sơ
 - [ ] Review và merge Pull Request của các thành viên
-- [ ] Deploy (Render + Vercel + MongoDB Atlas), ghép báo cáo, quay video demo
+- [x] Deploy: server lên Render, client lên Vercel, CSDL MongoDB Atlas
+- [ ] Ghép báo cáo, quay video demo
 
 ### Đóng góp cho báo cáo (mỗi người tự chuẩn bị phần mình)
 
