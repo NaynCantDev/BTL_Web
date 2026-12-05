@@ -15,14 +15,14 @@ Tài liệu này giải thích chi tiết phần việc **Người 5** phụ tr�
 ## 2. Giải thích phần Backend — `server/src/controllers/mealPlanController.js`
 
 - **`getMealPlan` (`GET /api/meal-plan`)**:
-  - Tìm bản ghi `MealPlan.findOne({ user: req.user._id }).populate('slots.recipe', 'title image ingredients servings calories cookTime difficulty')`.
+  - Tìm bản ghi `MealPlan.findOne({ user: req.user._id }).populate('slots.recipe', 'title image ingredients servings calories cookTime difficulty status author')`.
   - Nếu người dùng chưa từng lưu thực đơn nào (`!plan`), trả về `{ slots: [] }` với mã HTTP `200`.
-  - Lọc bỏ các ô có `slot.recipe === null` (trường hợp món ăn đó đã bị tác giả hoặc admin xóa trước đó) để tránh lỗi giao diện.
+  - Dùng hàm `canUseRecipe(slot.recipe, req.user)` lọc bỏ các ô có món đã bị xóa hoặc không còn trạng thái `approved` (chỉ giữ món đã duyệt hoặc món của chính người dùng đó).
 - **`saveMealPlan` (`PUT /api/meal-plan`)**:
   - Kiểm tra `req.body.slots` phải là mảng (`400` nếu sai).
   - Duyệt từng phần tử để kiểm tra tính hợp lệ: `day` là số nguyên `0..6` (Thứ 2 → Chủ nhật), `meal` thuộc `['breakfast', 'lunch', 'dinner']`, `recipe` là `ObjectId` hợp lệ, `servings >= 1`.
   - Dùng `Map` theo khóa `${dayNum}-${item.meal}` để đảm bảo mỗi ô `(ngày, bữa)` không bị trùng lặp.
-  - Khi `normalizedSlots.length > 0`, dùng `Recipe.countDocuments({ _id: { $in: uniqueRecipeIds }, $or: [{ status: 'approved' }, { author: req.user._id }] })` xác nhận các công thức đều tồn tại và đã được duyệt (hoặc là món do chính người dùng đang đăng nhập tạo).
+  - Khi `normalizedSlots.length > 0`, truy vấn `Recipe.find({ _id: { $in: uniqueRecipeIds }, $or: [{ status: 'approved' }, { author: req.user._id }] }).distinct('_id')` để lấy tập ID công thức hợp lệ (tồn tại và đã duyệt, hoặc của chính người dùng), sau đó **lọc bỏ những ô không hợp lệ** thay vì trả lỗi `400` cho cả thực đơn. Nhờ vậy nếu một món có sẵn trong thực đơn vừa bị chủ món sửa lại (quay về `pending`), người dùng vẫn thêm/lưu được các bữa khác bình thường và ô hết hiệu lực tự biến mất theo dữ liệu trả về.
   - Lưu bằng `MealPlan.findOneAndUpdate({ user: req.user._id }, { slots: normalizedSlots }, { upsert: true, new: true, runValidators: true })` và `populate` lại trước khi trả về client.
 
 ## 3. Giải thích phần Frontend

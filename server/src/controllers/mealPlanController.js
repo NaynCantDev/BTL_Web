@@ -4,7 +4,13 @@ const Recipe = require('../models/Recipe');
 const asyncHandler = require('../utils/asyncHandler');
 
 const VALID_MEALS = ['breakfast', 'lunch', 'dinner'];
-const POPULATE_RECIPE_FIELDS = 'title image ingredients servings calories cookTime difficulty';
+const POPULATE_RECIPE_FIELDS =
+  'title image ingredients servings calories cookTime difficulty status author';
+
+// Món được phép nằm trong thực đơn: đã duyệt, hoặc là món của chính mình
+const canUseRecipe = (recipe, user) =>
+  Boolean(recipe) &&
+  (recipe.status === 'approved' || String(recipe.author) === String(user._id));
 
 // ===================== NGƯỜI 5 PHỤ TRÁCH =====================
 
@@ -20,8 +26,8 @@ const getMealPlan = asyncHandler(async (req, res) => {
     return res.json({ slots: [] });
   }
 
-  // Loại bỏ các ô mà công thức tham chiếu đã bị xóa khỏi hệ thống
-  const validSlots = plan.slots.filter((slot) => Boolean(slot.recipe));
+  // Loại bỏ các ô mà công thức đã bị xóa hoặc không còn được duyệt (trừ món của chính mình)
+  const validSlots = plan.slots.filter((slot) => canUseRecipe(slot.recipe, req.user));
 
   res.json({
     _id: plan._id,
@@ -91,19 +97,17 @@ const saveMealPlan = asyncHandler(async (req, res) => {
     });
   }
 
-  const normalizedSlots = Array.from(slotMap.values());
+  let normalizedSlots = Array.from(slotMap.values());
 
   if (normalizedSlots.length > 0) {
     const uniqueRecipeIds = [...new Set(normalizedSlots.map((s) => String(s.recipe)))];
-    const existingCount = await Recipe.countDocuments({
+    const allowedIds = await Recipe.find({
       _id: { $in: uniqueRecipeIds },
       $or: [{ status: 'approved' }, { author: req.user._id }],
-    });
-    if (existingCount !== uniqueRecipeIds.length) {
-      return res.status(400).json({
-        message: 'Có công thức không tồn tại hoặc chưa được duyệt',
-      });
-    }
+    }).distinct('_id');
+    const allowed = new Set(allowedIds.map(String));
+    // Bỏ ô có món đã bị xóa hoặc không còn được duyệt (vd chủ món vừa sửa -> pending)
+    normalizedSlots = normalizedSlots.filter((s) => allowed.has(String(s.recipe)));
   }
 
   const mealPlan = await MealPlan.findOneAndUpdate(
