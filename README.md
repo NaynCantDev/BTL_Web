@@ -74,7 +74,7 @@ Chạy `npm run seed` trong thư mục `server`. Script **xóa sạch** dữ li�
 | Thành viên | `binh@demo.com` | `123456` |
 | Khách | (không cần đăng nhập) | |
 
-Kèm 6 loại món và 6 công thức mẫu (5 đã duyệt, 1 **chờ duyệt** để test chức năng duyệt của admin).
+Kèm 6 loại món, 6 công thức mẫu (5 đã duyệt, 1 **chờ duyệt** để test chức năng duyệt của admin) và 3 đánh giá mẫu (điểm trung bình của món được tính từ chính các đánh giá này).
 
 > ⚠️ Mỗi người khi làm phần của mình mà cần thêm dữ liệu mẫu (vd đánh giá mẫu) thì **bổ sung vào `server/src/seed/seed.js`**, không sửa tay trong DB.
 

@@ -1,5 +1,5 @@
 // Chạy: npm run seed  (trong thư mục server)
-// XÓA SẠCH dữ liệu cũ rồi tạo dữ liệu mẫu: tài khoản demo, loại món, công thức.
+// XÓA SẠCH dữ liệu cũ rồi tạo dữ liệu mẫu: tài khoản demo, loại món, công thức, đánh giá.
 require('dotenv').config({ quiet: true });
 const mongoose = require('mongoose');
 const User = require('../models/User');
@@ -37,7 +37,7 @@ const seed = async () => {
   ]);
   const cat = Object.fromEntries(categories.map((c) => [c.name, c._id]));
 
-  await Recipe.insertMany([
+  const recipes = await Recipe.insertMany([
     {
       title: 'Trứng chiên cà chua',
       description: 'Món ăn nhanh, đơn giản cho bữa cơm gia đình.',
@@ -60,8 +60,6 @@ const seed = async () => {
       ],
       author: member1._id,
       status: 'approved',
-      avgRating: 4.5,
-      ratingCount: 2,
     },
     {
       title: 'Canh chua cá lóc',
@@ -86,8 +84,6 @@ const seed = async () => {
       ],
       author: member2._id,
       status: 'approved',
-      avgRating: 5,
-      ratingCount: 1,
     },
     {
       title: 'Thịt kho trứng',
@@ -174,6 +170,34 @@ const seed = async () => {
       status: 'pending', // để admin test chức năng duyệt
     },
   ]);
+  const recipe = Object.fromEntries(recipes.map((r) => [r.title, r._id]));
+
+  // Đánh giá mẫu: tạo bản ghi Review THẬT (không gán cứng avgRating trên món),
+  // để khi có người đánh giá thêm, điểm tính lại vẫn khớp với dữ liệu cũ.
+  const reviews = await Review.create([
+    { recipe: recipe['Trứng chiên cà chua'], user: member2._id, rating: 5, comment: 'Làm 15 phút là xong, cả nhà đều khen.' },
+    { recipe: recipe['Trứng chiên cà chua'], user: admin._id, rating: 4, comment: 'Ngon, nên thêm chút đường cho cà chua bớt chua.' },
+    { recipe: recipe['Canh chua cá lóc'], user: member1._id, rating: 5, comment: 'Chuẩn vị miền Tây!' },
+  ]);
+
+  // Tính avgRating, ratingCount từ các đánh giá đang hiện (giống updateRecipeRating của Người 3)
+  const stats = {};
+  reviews
+    .filter((rv) => !rv.isHidden)
+    .forEach((rv) => {
+      const key = String(rv.recipe);
+      stats[key] = stats[key] || { sum: 0, count: 0 };
+      stats[key].sum += rv.rating;
+      stats[key].count += 1;
+    });
+  await Promise.all(
+    Object.entries(stats).map(([id, s]) =>
+      Recipe.findByIdAndUpdate(id, {
+        avgRating: Math.round((s.sum / s.count) * 10) / 10,
+        ratingCount: s.count,
+      })
+    )
+  );
 
   console.log('Seed xong!');
   console.log('Tài khoản demo (mật khẩu đều là 123456):');
