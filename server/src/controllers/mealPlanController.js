@@ -95,9 +95,14 @@ const saveMealPlan = asyncHandler(async (req, res) => {
 
   if (normalizedSlots.length > 0) {
     const uniqueRecipeIds = [...new Set(normalizedSlots.map((s) => String(s.recipe)))];
-    const existingCount = await Recipe.countDocuments({ _id: { $in: uniqueRecipeIds } });
+    const existingCount = await Recipe.countDocuments({
+      _id: { $in: uniqueRecipeIds },
+      $or: [{ status: 'approved' }, { author: req.user._id }],
+    });
     if (existingCount !== uniqueRecipeIds.length) {
-      return res.status(400).json({ message: 'Có công thức không tồn tại hoặc đã bị xóa' });
+      return res.status(400).json({
+        message: 'Có công thức không tồn tại hoặc chưa được duyệt',
+      });
     }
   }
 

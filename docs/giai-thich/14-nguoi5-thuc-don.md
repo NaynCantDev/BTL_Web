@@ -22,7 +22,7 @@ Tài liệu này giải thích chi tiết phần việc **Người 5** phụ tr�
   - Kiểm tra `req.body.slots` phải là mảng (`400` nếu sai).
   - Duyệt từng phần tử để kiểm tra tính hợp lệ: `day` là số nguyên `0..6` (Thứ 2 → Chủ nhật), `meal` thuộc `['breakfast', 'lunch', 'dinner']`, `recipe` là `ObjectId` hợp lệ, `servings >= 1`.
   - Dùng `Map` theo khóa `${dayNum}-${item.meal}` để đảm bảo mỗi ô `(ngày, bữa)` không bị trùng lặp.
-  - Khi `normalizedSlots.length > 0`, dùng `Recipe.countDocuments({ _id: { $in: uniqueRecipeIds } })` xác nhận tất cả công thức tham chiếu đều tồn tại.
+  - Khi `normalizedSlots.length > 0`, dùng `Recipe.countDocuments({ _id: { $in: uniqueRecipeIds }, $or: [{ status: 'approved' }, { author: req.user._id }] })` xác nhận các công thức đều tồn tại và đã được duyệt (hoặc là món do chính người dùng đang đăng nhập tạo).
   - Lưu bằng `MealPlan.findOneAndUpdate({ user: req.user._id }, { slots: normalizedSlots }, { upsert: true, new: true, runValidators: true })` và `populate` lại trước khi trả về client.
 
 ## 3. Giải thích phần Frontend
