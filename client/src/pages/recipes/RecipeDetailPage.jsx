@@ -10,6 +10,7 @@ import Loading from '../../components/common/Loading';
 import getImageUrl from '../../utils/imageUrl';
 import { DIFFICULTY_LABELS, STATUS_LABELS } from '../../utils/constants';
 import { roundQuantity } from '../../store/mealPlanSlice';
+import './RecipeDetailPage.css';
 
 // Bản cơ bản (Lead): hiện thông tin, nguyên liệu, các bước.
 // Người 3 thêm: nút Yêu thích + khu vực đánh giá (ReviewSection)
