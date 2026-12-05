@@ -119,7 +119,7 @@ BTL_Web/
 
 ## 4. Danh sách API & ma trận phân quyền
 
-Ký hiệu: ✅ đã làm · ⏳ đang chờ người phụ trách (trả `501`)
+Ký hiệu: ✅ đã làm (có trên `main`) · 🔄 đã có PR, đang review (trên `main` vẫn trả `501`) · ⏳ đang chờ người phụ trách (trả `501`)
 
 | Method | URL | Vai trò | Mã trả về | Người làm |
 |--------|-----|---------|-----------|-----------|
@@ -131,22 +131,22 @@ Ký hiệu: ✅ đã làm · ⏳ đang chờ người phụ trách (trả `501`)
 | POST/PUT/DELETE | `/api/categories[/:id]` | Admin | 201/200, 400, 401, 403, 404, 409 | ⏳ Người 2 |
 | GET | `/api/recipes` | Tất cả | 200 | ✅ Lead (cơ bản) → ⏳ Người 2 thêm lọc |
 | GET | `/api/recipes/search-by-ingredients?ingredients=a,b` | Tất cả | 200, 400 | ⏳ Người 2 |
-| GET | `/api/recipes/top-rated` | Tất cả | 200 | ⏳ Người 3 |
+| GET | `/api/recipes/top-rated` | Tất cả | 200 | ✅ Người 3 |
 | GET | `/api/recipes/:id` | Tất cả (món chưa duyệt: chủ/Admin) | 200, 400, 404 | ✅ Lead |
-| GET | `/api/recipes/mine` | Thành viên | 200, 401 | ⏳ Người 4 |
-| POST | `/api/recipes` | Thành viên | 201, 400, 401 | ⏳ Người 4 |
-| PUT | `/api/recipes/:id` | Chủ món | 200, 400, 401, 403, 404 | ⏳ Người 4 |
-| DELETE | `/api/recipes/:id` | Chủ món, Admin | 200, 401, 403, 404 | ⏳ Người 4 |
-| GET | `/api/recipes/admin/all?status=pending` | Admin | 200, 401, 403 | ⏳ Người 4 |
-| PATCH | `/api/recipes/:id/status` | Admin | 200, 400, 401, 403, 404 | ⏳ Người 4 |
-| GET | `/api/reviews/recipe/:recipeId` | Tất cả | 200 | ⏳ Người 3 |
-| POST | `/api/reviews/recipe/:recipeId` | Thành viên | 201, 400, 401, 409 | ⏳ Người 3 |
-| PUT | `/api/reviews/:id` | Chủ đánh giá | 200, 400, 401, 403, 404 | ⏳ Người 3 |
-| DELETE | `/api/reviews/:id` | Chủ đánh giá, Admin | 200, 401, 403, 404 | ⏳ Người 3 |
-| GET | `/api/reviews` | Admin | 200, 401, 403 | ⏳ Người 3 |
-| PATCH | `/api/reviews/:id/visibility` | Admin | 200, 401, 403, 404 | ⏳ Người 3 |
-| GET/POST/DELETE | `/api/favorites[/:recipeId]` | Thành viên | 200/201, 401, 404 | ⏳ Người 3 |
-| GET/PUT | `/api/meal-plan` | Thành viên | 200, 400, 401 | ⏳ Người 5 |
+| GET | `/api/recipes/mine` | Thành viên | 200, 401 | ✅ Người 4 |
+| POST | `/api/recipes` | Thành viên | 201, 400, 401 | ✅ Người 4 |
+| PUT | `/api/recipes/:id` | Chủ món | 200, 400, 401, 403, 404 | ✅ Người 4 |
+| DELETE | `/api/recipes/:id` | Chủ món, Admin | 200, 401, 403, 404 | ✅ Người 4 |
+| GET | `/api/recipes/admin/all?status=pending` | Admin | 200, 401, 403 | ✅ Người 4 |
+| PATCH | `/api/recipes/:id/status` | Admin | 200, 400, 401, 403, 404 | ✅ Người 4 |
+| GET | `/api/reviews/recipe/:recipeId` | Tất cả | 200 | ✅ Người 3 |
+| POST | `/api/reviews/recipe/:recipeId` | Thành viên | 201, 400, 401, 404, 409 | ✅ Người 3 |
+| PUT | `/api/reviews/:id` | Chủ đánh giá | 200, 400, 401, 403, 404 | ✅ Người 3 |
+| DELETE | `/api/reviews/:id` | Chủ đánh giá, Admin | 200, 401, 403, 404 | ✅ Người 3 |
+| GET | `/api/reviews` | Admin | 200, 401, 403 | ✅ Người 3 |
+| PATCH | `/api/reviews/:id/visibility` | Admin | 200, 401, 403, 404 | ✅ Người 3 |
+| GET/POST/DELETE | `/api/favorites[/:recipeId]` | Thành viên | 200/201, 401, 404 | ✅ Người 3 |
+| GET/PUT | `/api/meal-plan` | Thành viên | 200, 400, 401 | 🔄 Người 5 (PR #7) |
 
 **Ý nghĩa mã lỗi chung:** `400` dữ liệu sai · `401` chưa đăng nhập/token hết hạn · `403` không đủ quyền · `404` không tìm thấy · `409` trùng dữ liệu · `500` lỗi server. Server luôn trả lỗi dạng `{ "message": "..." }`.
 
