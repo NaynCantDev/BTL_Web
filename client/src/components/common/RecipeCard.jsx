@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import getImageUrl from '../../utils/imageUrl';
 import { DIFFICULTY_LABELS } from '../../utils/constants';
+import './RecipeCard.css';
 
 // Thẻ hiển thị 1 công thức trong danh sách. Dùng chung cho cả nhóm.
 export default function RecipeCard({ recipe }) {
@@ -8,24 +9,10 @@ export default function RecipeCard({ recipe }) {
 
   return (
     <Link to={`/recipes/${recipe._id}`} className="recipe-card">
-      <div className="recipe-card__image" style={{ position: 'relative', overflow: 'hidden' }}>
+      <div className="recipe-card__image">
         {imageUrl ? <img src={imageUrl} alt={recipe.title} loading="lazy" /> : <span>🍲</span>}
         {recipe.category && (
-          <span
-            className="badge"
-            style={{
-              position: 'absolute',
-              top: '10px',
-              left: '10px',
-              zIndex: 2,
-              background: 'rgba(255, 255, 255, 0.95)',
-              color: 'var(--color-text)',
-              boxShadow: 'var(--shadow)',
-              marginRight: 0,
-            }}
-          >
-            {recipe.category.name}
-          </span>
+          <span className="badge recipe-card__badge">{recipe.category.name}</span>
         )}
       </div>
       <div className="recipe-card__body">
