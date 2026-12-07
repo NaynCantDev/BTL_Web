@@ -132,9 +132,9 @@ Ký hiệu: ✅ đã làm (có trên `main`) · 🔄 đã có PR, đang review (
 | GET | `/api/auth/me` | Thành viên, Admin | 200, 401 | ✅ Lead |
 | PUT | `/api/auth/me` | Thành viên, Admin | 200, 400, 401 | ✅ Lead |
 | GET | `/api/categories` | Tất cả | 200 | ✅ Lead |
-| POST/PUT/DELETE | `/api/categories[/:id]` | Admin | 201/200, 400, 401, 403, 404, 409 | ⏳ Người 2 |
-| GET | `/api/recipes` | Tất cả | 200 | ✅ Lead (cơ bản) → ⏳ Người 2 thêm lọc |
-| GET | `/api/recipes/search-by-ingredients?ingredients=a,b` | Tất cả | 200, 400 | ⏳ Người 2 |
+| POST/PUT/DELETE | `/api/categories[/:id]` | Admin | 201/200, 400, 401, 403, 404, 409 | 🔄 Người 2 (PR #12) |
+| GET | `/api/recipes` | Tất cả | 200 | ✅ Lead (cơ bản) → 🔄 Người 2 thêm lọc (PR #12) |
+| GET | `/api/recipes/search-by-ingredients?ingredients=a,b` | Tất cả | 200, 400 | 🔄 Người 2 (PR #12) |
 | GET | `/api/recipes/top-rated` | Tất cả | 200 | ✅ Người 3 |
 | GET | `/api/recipes/:id` | Tất cả (món chưa duyệt: chủ/Admin) | 200, 400, 404 | ✅ Lead |
 | GET | `/api/recipes/mine` | Thành viên | 200, 401 | ✅ Người 4 |
@@ -150,7 +150,7 @@ Ký hiệu: ✅ đã làm (có trên `main`) · 🔄 đã có PR, đang review (
 | GET | `/api/reviews` | Admin | 200, 401, 403 | ✅ Người 3 |
 | PATCH | `/api/reviews/:id/visibility` | Admin | 200, 401, 403, 404 | ✅ Người 3 |
 | GET/POST/DELETE | `/api/favorites[/:recipeId]` | Thành viên | 200/201, 401, 404 | ✅ Người 3 |
-| GET/PUT | `/api/meal-plan` | Thành viên | 200, 400, 401 | 🔄 Người 5 (PR #7) |
+| GET/PUT | `/api/meal-plan` | Thành viên | 200, 400, 401 | ✅ Người 5 |
 
 **Ý nghĩa mã lỗi chung:** `400` dữ liệu sai · `401` chưa đăng nhập/token hết hạn · `403` không đủ quyền · `404` không tìm thấy · `409` trùng dữ liệu · `500` lỗi server. Server luôn trả lỗi dạng `{ "message": "..." }`.
 
