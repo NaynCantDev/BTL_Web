@@ -190,7 +190,19 @@ Tạo loại món rồi đổi thành object `{ 'Món chính': id, ... }` để 
 ```js
 await Recipe.insertMany([...]);
 ```
-Tạo 6 công thức mẫu: 5 món `approved`, 1 món `pending` (để test chức năng duyệt của admin). Có món đặt sẵn `avgRating` để test sắp xếp.
+Tạo 6 công thức mẫu: 5 món `approved`, 1 món `pending` (để test chức năng duyệt của admin). Giữ lại kết quả (`const recipes = ...`) và đổi thành object `{ 'tên món': id }` để gắn đánh giá mẫu.
+
+```js
+const reviews = await Review.create([ ... ]);
+```
+Tạo 3 đánh giá mẫu **thật** (2 cho "Trứng chiên cà chua", 1 cho "Canh chua cá lóc"). Không gán cứng `avgRating` trên món: nếu gán cứng mà không có bản ghi `Review`, lần đầu có người đánh giá thì server tính lại từ collection `Review` và điểm bị "nhảy" (vd 4.5 điểm/2 lượt thành 5 điểm/1 lượt).
+
+```js
+const stats = {};
+reviews.filter((rv) => !rv.isHidden).forEach(...);
+await Promise.all(Object.entries(stats).map(([id, s]) => Recipe.findByIdAndUpdate(id, { avgRating, ratingCount })));
+```
+Cộng điểm theo từng món (bỏ đánh giá bị ẩn), rồi lưu `avgRating` (làm tròn 1 chữ số) và `ratingCount` vào món, cùng cách tính với `updateRecipeRating` của Người 3. Nhờ vậy dữ liệu mẫu luôn khớp với điểm server tính sau này.
 
 ```js
 await mongoose.disconnect();

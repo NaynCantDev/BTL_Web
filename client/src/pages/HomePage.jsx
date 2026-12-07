@@ -5,6 +5,7 @@ import { getErrorMessage } from '../api/axiosClient';
 import useAuth from '../hooks/useAuth';
 import RecipeCard from '../components/common/RecipeCard';
 import Loading from '../components/common/Loading';
+import './HomePage.css';
 
 const FEATURES = [
   { icon: '🔎', title: 'Tìm theo nguyên liệu', text: 'Nhập những gì có trong tủ lạnh, gợi ý món khớp nhiều nhất.' },
@@ -21,36 +22,52 @@ export default function HomePage() {
   useEffect(() => {
     recipeApi
       .getAll()
-      .then((data) => setRecipes(data.slice(0, 6))) // 6 món mới nhất
+      .then((data) => setRecipes(data.slice(0, 6)))
       .catch((err) => setError(getErrorMessage(err)))
       .finally(() => setLoading(false));
   }, []);
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero__inner">
+      <section className="container home-hero-wrap">
+        <div className="home-hero-card">
           <div>
             <h1>
-              Hôm nay ăn gì?
+              Hôm nay nấu món gì ngon?
               <br />
               <span className="text-primary">Mở sổ tay ra là có.</span>
             </h1>
             <p>
               {user ? `Xin chào ${user.name}! ` : ''}
-              Cộng đồng chia sẻ công thức nấu ăn: tìm món theo nguyên liệu đang có và lập thực đơn
-              cho cả tuần.
+              Khám phá công thức chuẩn vị từ cộng đồng, tìm món theo nguyên liệu đang có và lập
+              thực đơn cho cả tuần.
             </p>
             <div className="hero__actions">
-              <Link to="/recipes" className="btn btn-primary">Khám phá công thức</Link>
+              <Link to="/recipes" className="btn btn-primary">
+                Khám phá công thức
+              </Link>
               {user ? (
-                <Link to="/recipes/new" className="btn btn-outline">Đăng món của bạn</Link>
+                <Link to="/recipes/new" className="btn btn-outline">
+                  + Chia sẻ công thức
+                </Link>
               ) : (
-                <Link to="/register" className="btn btn-outline">Tham gia miễn phí</Link>
+                <Link to="/register" className="btn btn-outline">
+                  Tham gia miễn phí
+                </Link>
               )}
             </div>
           </div>
           <div className="hero__art" aria-hidden="true">🥘</div>
+        </div>
+
+        {/* Chừa chỗ thanh tìm kiếm & bộ lọc (Phúc - Người 2 gắn tại đây) */}
+        <div className="home-search-slot">
+          <span className="text-muted text-small">
+            🔎 Tìm theo tên món, loại món, độ khó hoặc nguyên liệu đang có...
+          </span>
+          <Link to="/recipes" className="btn btn-primary btn-sm">
+            Tìm kiếm &amp; Lọc
+          </Link>
         </div>
       </section>
 
