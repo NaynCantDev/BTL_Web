@@ -1,0 +1,15 @@
+.recipe-card__image {
+  position: relative;
+  overflow: hidden;
+}
+
+.recipe-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--color-text);
+  box-shadow: var(--shadow);
+  margin-right: 0;
+}
