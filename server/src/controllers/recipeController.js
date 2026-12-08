@@ -1,25 +1,59 @@
+const mongoose = require('mongoose');
 const fs = require('fs');
 const path = require('path');
 const Recipe = require('../models/Recipe');
 const Review = require('../models/Review');
 const User = require('../models/User');
 const asyncHandler = require('../utils/asyncHandler');
-const notImplemented = require('../utils/notImplemented');
 const { isOwner, isOwnerOrAdmin } = require('../utils/ownership');
 
-// ============ ĐÃ LÀM SẴN (Lead) - bản cơ bản để cả nhóm có dữ liệu test ============
+const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// GET /api/recipes  (Mọi người) - chỉ lấy món đã duyệt, mới nhất trước
-// Người 2 sẽ MỞ RỘNG hàm này: tìm theo tên (q), lọc category, difficulty, maxTime, phân trang
+// ===================== NGƯỜI 2 PHỤ TRÁCH =====================
+
 const getRecipes = asyncHandler(async (req, res) => {
-  const recipes = await Recipe.find({ status: 'approved' })
+  const { q, category, difficulty, maxTime, page, limit } = req.query;
+
+  const filter = { status: 'approved' };
+
+  if (q && q.trim()) {
+    filter.title = { $regex: escapeRegex(q.trim()), $options: 'i' };
+  }
+
+  if (category && mongoose.Types.ObjectId.isValid(category)) {
+    filter.category = category;
+  }
+
+  if (difficulty && ['easy', 'medium', 'hard'].includes(difficulty)) {
+    filter.difficulty = difficulty;
+  }
+
+  if (maxTime && !isNaN(Number(maxTime))) {
+    filter.cookTime = { $lte: Number(maxTime) };
+  }
+
+  let query = Recipe.find(filter)
     .populate('category', 'name')
     .populate('author', 'name')
     .sort({ createdAt: -1 });
+
+  if (page && limit) {
+    const pageNum = Math.max(1, Number(page));
+    const limitNum = Math.max(1, Number(limit));
+    const total = await Recipe.countDocuments(filter);
+    const recipes = await query.skip((pageNum - 1) * limitNum).limit(limitNum);
+    return res.json({
+      recipes,
+      total,
+      page: pageNum,
+      totalPages: Math.ceil(total / limitNum),
+    });
+  }
+
+  const recipes = await query;
   res.json(recipes);
 });
 
-// GET /api/recipes/:id  (Mọi người; món chưa duyệt chỉ tác giả/admin xem được)
 const getRecipeById = asyncHandler(async (req, res) => {
   const recipe = await Recipe.findById(req.params.id)
     .populate('category', 'name')
@@ -34,11 +68,51 @@ const getRecipeById = asyncHandler(async (req, res) => {
   res.json(recipe);
 });
 
-// ===================== NGƯỜI 2 PHỤ TRÁCH =====================
-// GET /api/recipes/search-by-ingredients?ingredients=trứng,cà chua
-// Dùng Aggregation: $match ingredients.name $in [...] -> $addFields matchCount
-// (đếm số nguyên liệu khớp bằng $size + $setIntersection) -> $sort matchCount giảm dần
-const searchByIngredients = notImplemented('Người 2', 'Tìm theo nguyên liệu');
+const searchByIngredients = asyncHandler(async (req, res) => {
+  const { ingredients } = req.query;
+
+  if (!ingredients || !ingredients.trim()) {
+    return res.status(400).json({ message: 'Vui lòng nhập ít nhất một nguyên liệu' });
+  }
+
+  const list = [
+    ...new Set(
+      ingredients
+        .split(',')
+        .map((item) => item.trim().toLowerCase())
+        .filter((item) => item !== '')
+    ),
+  ];
+
+  if (list.length === 0) {
+    return res.status(400).json({ message: 'Danh sách nguyên liệu không hợp lệ' });
+  }
+
+  const recipes = await Recipe.aggregate([
+    { $match: { status: 'approved', 'ingredients.name': { $in: list } } },
+    {
+      $addFields: {
+        matchCount: { $size: { $setIntersection: ['$ingredients.name', list] } },
+        totalIngredients: { $size: '$ingredients' },
+      },
+    },
+    { $sort: { matchCount: -1, avgRating: -1 } },
+    { $lookup: { from: 'categories', localField: 'category', foreignField: '_id', as: 'category' } },
+    { $unwind: { path: '$category', preserveNullAndEmptyArrays: true } },
+    {
+      $lookup: {
+        from: 'users',
+        localField: 'author',
+        foreignField: '_id',
+        as: 'author',
+        pipeline: [{ $project: { name: 1 } }],
+      },
+    },
+    { $unwind: { path: '$author', preserveNullAndEmptyArrays: true } },
+  ]);
+
+  res.json(recipes);
+});
 
 // ===================== NGƯỜI 3 PHỤ TRÁCH =====================
 // GET /api/recipes/top-rated?limit=10 -> món đã duyệt, sort avgRating, ratingCount giảm dần
