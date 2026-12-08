@@ -123,7 +123,7 @@ BTL_Web/
 
 ## 4. Danh sách API & ma trận phân quyền
 
-Ký hiệu: ✅ đã làm (có trên `main`) · 🔄 đã có PR, đang review (trên `main` vẫn trả `501`) · ⏳ đang chờ người phụ trách (trả `501`)
+Ký hiệu: ✅ đã làm (có trên `main`). Tất cả API đã hoàn thành.
 
 | Method | URL | Vai trò | Mã trả về | Người làm |
 |--------|-----|---------|-----------|-----------|
@@ -132,9 +132,9 @@ Ký hiệu: ✅ đã làm (có trên `main`) · 🔄 đã có PR, đang review (
 | GET | `/api/auth/me` | Thành viên, Admin | 200, 401 | ✅ Lead |
 | PUT | `/api/auth/me` | Thành viên, Admin | 200, 400, 401 | ✅ Lead |
 | GET | `/api/categories` | Tất cả | 200 | ✅ Lead |
-| POST/PUT/DELETE | `/api/categories[/:id]` | Admin | 201/200, 400, 401, 403, 404, 409 | 🔄 Người 2 (PR #12) |
-| GET | `/api/recipes` | Tất cả | 200 | ✅ Lead (cơ bản) → 🔄 Người 2 thêm lọc (PR #12) |
-| GET | `/api/recipes/search-by-ingredients?ingredients=a,b` | Tất cả | 200, 400 | 🔄 Người 2 (PR #12) |
+| POST/PUT/DELETE | `/api/categories[/:id]` | Admin | 201/200, 400, 401, 403, 404, 409 | ✅ Người 2 |
+| GET | `/api/recipes` | Tất cả | 200 | ✅ Lead (cơ bản) + Người 2 (lọc, phân trang) |
+| GET | `/api/recipes/search-by-ingredients?ingredients=a,b` | Tất cả | 200, 400 | ✅ Người 2 |
 | GET | `/api/recipes/top-rated` | Tất cả | 200 | ✅ Người 3 |
 | GET | `/api/recipes/:id` | Tất cả (món chưa duyệt: chủ/Admin) | 200, 400, 404 | ✅ Lead |
 | GET | `/api/recipes/mine` | Thành viên | 200, 401 | ✅ Người 4 |
