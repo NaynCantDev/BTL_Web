@@ -43,7 +43,7 @@ Email sai thì commit không được tính cho tài khoản của bạn trên G
 | `docs/` | Tài liệu | `docs/giai-thich-nguoi4`, `docs/readme-search` |
 | `chore/` | Cấu hình, deploy | `chore/vercel-spa-rewrite` |
 
-Một nhánh chỉ làm một việc. Việc lớn thì chia nhỏ, ví dụ Người 4 tách `feature/recipe-crud-server` và `feature/recipe-crud-ui` thành hai PR.
+Một nhánh chỉ làm một việc. Việc lớn thì chia nhỏ, ví dụ Hải tách `feature/recipe-crud-server` và `feature/recipe-crud-ui` thành hai PR.
 
 ## 4. Vòng làm việc hằng ngày
 
@@ -79,7 +79,7 @@ Mỗi commit một thay đổi có ý nghĩa. Tránh dồn nhiều ngày thành 
 ## 6. Pull Request và review
 
 **Người mở PR**
-- Base là `main`, tiêu đề ghi rõ người và việc, ví dụ `[Người 2] Tìm kiếm, bộ lọc và quản lý loại món`.
+- Base là `main`, tiêu đề ghi rõ người và việc, ví dụ `[Phúc] Tìm kiếm, bộ lọc và quản lý loại món`.
 - Mô tả gồm: đã làm gì, cách kiểm tra, ảnh chụp (PC và điện thoại 375px), phần chưa làm.
 - Vercel tự tạo bản xem trước (preview) cho mỗi PR, dùng để kiểm tra giao diện trước khi merge.
 
@@ -93,8 +93,8 @@ Kết quả là **Approve** hoặc **Request changes** kèm hướng sửa cụ 
 **Sửa theo góp ý:** commit tiếp trên **cùng nhánh** rồi `git push`, PR tự cập nhật. Không mở PR mới.
 
 Ví dụ trong dự án:
-- PR #7 (thực đơn tuần): review phát hiện lỗi khi chủ món sửa công thức thì thực đơn của người khác không lưu được; Người 5 sửa trên cùng nhánh, kiểm tra lại đạt rồi mới merge.
-- PR #11 (giao diện): lần đầu thiếu nội dung file CSS; Người 4 bổ sung, kiểm tra lại trên PC và 375px rồi merge.
+- PR #7 (thực đơn tuần): review phát hiện lỗi khi chủ món sửa công thức thì thực đơn của người khác không lưu được; Hoàn sửa trên cùng nhánh, kiểm tra lại đạt rồi mới merge.
+- PR #11 (giao diện): lần đầu thiếu nội dung file CSS; Hải bổ sung, kiểm tra lại trên PC và 375px rồi merge.
 
 ## 7. Merge
 
@@ -117,7 +117,7 @@ git commit
 git push
 ```
 
-Ví dụ trong dự án: PR #12 xung đột ở `recipeController.js` vì `main` đã có code của Người 3, 4. Người 2 ghép `origin/main`, giữ nguyên code của Người 3, 4, chỉ thêm phần tìm kiếm, push lại thì PR hết xung đột.
+Ví dụ trong dự án: PR #12 xung đột ở `recipeController.js` vì `main` đã có code của Nhật và Hải. Người 2 ghép `origin/main`, giữ nguyên code của Nhật và Hải, chỉ thêm phần tìm kiếm, push lại thì PR hết xung đột.
 
 Không chắc phần nào đúng thì hỏi người viết đoạn code kia trước khi xóa.
 

@@ -191,7 +191,7 @@ if (!isOwner(recipe.author, req.user)) {
 | Nguyễn Xuân Hải | `ngxhai07-cmd` | Đăng, sửa, xóa công thức, tải ảnh, duyệt công thức, giao diện responsive |
 | Vũ Khải Hoàn | `NopeGvc` | Thực đơn tuần, danh sách đi chợ, chế độ nấu từng bước |
 
-### Lead (Người 1) - Nguyễn Tiến Hoàng
+### Nguyễn Tiến Hoàng - Tech lead
 
 - Khung client và server, kết nối MongoDB, xử lý lỗi tập trung (`asyncHandler`, `errorHandler`), script seed.
 - Đăng ký, đăng nhập bằng JWT; mật khẩu băm bằng bcrypt; `GET/PUT /api/auth/me`.
@@ -200,14 +200,14 @@ if (!isOwner(recipe.author, req.user)) {
 - Giao diện chung: Navbar responsive, trang chủ, trang hồ sơ.
 - Review và merge 14 PR; deploy server lên Render, client lên Vercel, database lên MongoDB Atlas.
 
-### Người 2 - Trần Đình Phúc
+### Trần Đình Phúc
 
 - `GET /api/recipes` hỗ trợ tìm theo tên, lọc theo loại món, độ khó, thời gian nấu và phân trang. Từ khóa được escape trước khi đưa vào biểu thức chính quy, nên ký tự đặc biệt như `(`, `*` không gây lỗi server.
 - `GET /api/recipes/search-by-ingredients` dùng Aggregation Pipeline: lọc món chứa ít nhất một nguyên liệu, đếm số nguyên liệu khớp bằng `$setIntersection`, sắp xếp theo số khớp rồi theo điểm; thông tin tác giả chỉ trả về tên.
 - Admin thêm, sửa, xóa loại món; chặn trùng tên không phân biệt hoa thường (`409`), chặn xóa loại đang được dùng (`400`).
 - Client: hook `useDebounce` để không gọi API mỗi lần gõ phím; trang danh sách có bộ lọc kết hợp và chế độ tìm theo nguyên liệu dạng thẻ; trang quản lý loại món.
 
-### Người 3 - Vũ Nguyễn Minh Nhật
+### Vũ Nguyễn Minh Nhật
 
 - Đánh giá 1-5 sao kèm bình luận; mỗi người một đánh giá cho một món, chặn bằng kiểm tra ở controller và unique index trên `(recipe, user)` (`409`). Muốn đánh giá lại thì sửa đánh giá cũ.
 - Điểm trung bình và số lượt đánh giá tính lại bằng Aggregation (`$group`, `$avg`) sau mọi thao tác tạo, sửa, xóa, ẩn.
@@ -215,7 +215,7 @@ if (!isOwner(recipe.author, req.user)) {
 - Admin ẩn hoặc hiện bình luận vi phạm; thống kê món có điểm cao nhất.
 - Client: component chấm sao, khu vực đánh giá trên trang chi tiết, trang yêu thích, trang quản lý đánh giá.
 
-### Người 4 - Nguyễn Xuân Hải
+### Nguyễn Xuân Hải
 
 - Đăng, sửa, xóa công thức; dữ liệu gửi bằng `FormData`, nguyên liệu và các bước được kiểm tra trước khi lưu. Chỉ chủ món được sửa (`403` nếu không phải); sửa xong món quay về trạng thái chờ duyệt.
 - Tải ảnh bằng Multer: chỉ nhận JPEG, PNG, WebP, tối đa 2 MB.
@@ -223,7 +223,7 @@ if (!isOwner(recipe.author, req.user)) {
 - Admin duyệt hoặc từ chối công thức mới.
 - Client: form có danh sách nguyên liệu và các bước thêm, bớt động, xem trước ảnh; trang "Món của tôi"; trang duyệt món. Nâng cấp giao diện chung cho PC và điện thoại, trang chủ và thẻ món theo bản thiết kế.
 
-### Người 5 - Vũ Khải Hoàn
+### Vũ Khải Hoàn
 
 - Thực đơn 7 ngày x 3 bữa quản lý bằng Redux Toolkit (`createSlice`, `createAsyncThunk`), lưu trên server nên tải lại trang không mất dữ liệu. Đăng xuất thì xóa thực đơn trong store.
 - Server chỉ nhận món đã duyệt hoặc món của chính người dùng; món không còn hợp lệ được bỏ khỏi thực đơn thay vì làm lỗi cả thực đơn.
