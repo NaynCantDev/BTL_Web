@@ -117,7 +117,7 @@ git commit
 git push
 ```
 
-Ví dụ trong dự án: PR #12 xung đột ở `recipeController.js` vì `main` đã có code của Nhật và Hải. Người 2 ghép `origin/main`, giữ nguyên code của Nhật và Hải, chỉ thêm phần tìm kiếm, push lại thì PR hết xung đột.
+Ví dụ trong dự án: PR #12 xung đột ở `recipeController.js` vì `main` đã có code của Nhật và Hải. Phúc ghép `origin/main`, giữ nguyên code của Nhật và Hải, chỉ thêm phần tìm kiếm, push lại thì PR hết xung đột.
 
 Không chắc phần nào đúng thì hỏi người viết đoạn code kia trước khi xóa.
 
