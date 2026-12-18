@@ -183,13 +183,13 @@ if (!isOwner(recipe.author, req.user)) {
 
 ## 5. Thành viên và phân công
 
-| Vai trò | Họ tên | GitHub | Phạm vi phụ trách |
-|---------|--------|--------|-------------------|
-| Lead (Người 1) | Nguyễn Tiến Hoàng - Tech lead | `NaynCantDev` | Khung dự án, xác thực và phân quyền, giao diện chung, dữ liệu mẫu, review và merge PR, deploy |
-| Người 2 | Trần Đình Phúc | `callmegh207` | Tìm kiếm, bộ lọc, tìm theo nguyên liệu, quản lý loại món |
-| Người 3 | Vũ Nguyễn Minh Nhật | `minhnhat140907-prog` | Đánh giá, điểm trung bình, yêu thích, kiểm duyệt bình luận, thống kê |
-| Người 4 | Nguyễn Xuân Hải | `ngxhai07-cmd` | Đăng, sửa, xóa công thức, tải ảnh, duyệt công thức, giao diện responsive |
-| Người 5 | Vũ Khải Hoàn | `NopeGvc` | Thực đơn tuần, danh sách đi chợ, chế độ nấu từng bước |
+| Họ tên | GitHub | Phạm vi phụ trách |
+|--------|--------|-------------------|
+| Nguyễn Tiến Hoàng - Tech lead | `NaynCantDev` | Khung dự án, xác thực và phân quyền, giao diện chung, dữ liệu mẫu, review và merge PR, deploy |
+| Trần Đình Phúc | `callmegh207` | Tìm kiếm, bộ lọc, tìm theo nguyên liệu, quản lý loại món |
+| Vũ Nguyễn Minh Nhật | `minhnhat140907-prog` | Đánh giá, điểm trung bình, yêu thích, kiểm duyệt bình luận, thống kê |
+| Nguyễn Xuân Hải | `ngxhai07-cmd` | Đăng, sửa, xóa công thức, tải ảnh, duyệt công thức, giao diện responsive |
+| Vũ Khải Hoàn | `NopeGvc` | Thực đơn tuần, danh sách đi chợ, chế độ nấu từng bước |
 
 ### Lead (Người 1) - Nguyễn Tiến Hoàng
 
